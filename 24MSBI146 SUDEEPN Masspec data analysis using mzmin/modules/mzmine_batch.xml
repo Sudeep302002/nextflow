@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<batch>
+    <parameter name="project_input_files" type="string">__RAW_DATA__</parameter>
+    <parameter name="project_output_dir" type="string">__RESULTS_DIR__</parameter>
+
+    <module name="Mass Detection">
+        <parameter name="noise_level" type="double">1000</parameter>
+    </module>
+
+    <module name="ADAP Chromatogram Builder">
+        <parameter name="min_group_size" type="int">5</parameter>
+        <parameter name="group_intensity_threshold" type="double">1000</parameter>
+        <parameter name="min_highest_intensity" type="double">1000</parameter>
+        <parameter name="m/z_tolerance" type="double">0.005</parameter>
+        <parameter name="rt_tolerance" type="double">0.1</parameter>
+    </module>
+
+    <module name="ADAP Wavelet">
+        <parameter name="S/N_threshold" type="double">10</parameter>
+        <parameter name="min_feature_height" type="double">1000</parameter>
+        <parameter name="peak_duration_range" type="double_array">0.05,1.0</parameter>
+        <parameter name="rt_wavelet_range" type="double_array">0.0,0.1</parameter>
+    </module>
+
+    <module name="Join Aligner">
+        <parameter name="m/z_tolerance" type="double">0.005</parameter>
+        <parameter name="rt_tolerance" type="double">0.1</parameter>
+    </module>
+
+    <module name="Gap Filling">
+        <parameter name="intensity_tolerance" type="double">10</parameter>
+        <parameter name="m/z_tolerance" type="double">0.005</parameter>
+        <parameter name="rt_tolerance" type="double">0.1</parameter>
+    </module>
+
+    <module name="Export CSV">
+        <parameter name="export_file" type="string">__RESULTS_DIR__/peaklist.csv</parameter>
+        <parameter name="export_format" type="string">CSV</parameter>
+    </module>
+</batch>
